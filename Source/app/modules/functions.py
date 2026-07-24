@@ -122,22 +122,8 @@ def get_base_64_scan_code(spotify_uri: str, background: str, foreground: str) ->
 def prepare_widget_template_variables(
     parsed_args: ParsedArgs, spotify_api: SpotifyAPI
 ) -> Dict[str, Union[str, bool]]:
-    track = get_track(spotify_api)
-
     eq_bars_html = WidgetGenerator.generate_eq_bars_html(
         parsed_args.bar_count, parsed_args.eq_color
-    )
-    track_name = track.get("name", "Unknown Track")
-    track_artist = track.get("artists", [{}])[0].get("name", "Unknown Artist")
-    base_64_track_image = get_base_64_track_image(track)
-    base_64_scan_code = (
-        get_base_64_scan_code(
-            track["uri"],
-            parsed_args.scan_color_background,
-            parsed_args.scan_color_foreground,
-        )
-        if parsed_args.scan
-        else ""
     )
     spin = parsed_args.spin
     logo = BASE_64.SPOTIFY_LOGO
@@ -145,17 +131,37 @@ def prepare_widget_template_variables(
     subtitle_color = f"#{parsed_args.subtitle_color}"
     background_color = f"#{parsed_args.main_background_color}"
 
+    if parsed_args.preview:
+        track_name = "Preview Song Name"
+        track_artist = "Preview Artist"
+        base_64_track_image = BASE_64.PLACEHOLDER_IMAGE
+        base_64_scan_code = BASE_64.PLACEHOLDER_SCAN_CODE if parsed_args.scan else ""
+    else:
+        track = get_track(spotify_api)
+        track_name = track.get("name", "Unknown Track")
+        track_artist = track.get("artists", [{}])[0].get("name", "Unknown Artist")
+        base_64_track_image = get_base_64_track_image(track)
+        base_64_scan_code = (
+            get_base_64_scan_code(
+                track["uri"],
+                parsed_args.scan_color_background,
+                parsed_args.scan_color_foreground,
+            )
+            if parsed_args.scan
+            else ""
+        )
+
     return {
         "eq_bars_html": eq_bars_html,
-        "track_name": track_name,
-        "track_artist": track_artist,
-        "base_64_track_image": base_64_track_image,
-        "base_64_scan_code": base_64_scan_code,
         "spin": spin,
         "logo": logo,
         "title_color": title_color,
         "subtitle_color": subtitle_color,
         "background_color": background_color,
+        "base_64_track_image": base_64_track_image,
+        "base_64_scan_code": base_64_scan_code,
+        "track_name": track_name,
+        "track_artist": track_artist,
     }
 
 

@@ -20,7 +20,7 @@
 /
 ```
 
-![Preview](https://tthn.pythonanywhere.com)
+![Preview](https://tthn.pythonanywhere.com/?preview=true)
 
 #### Spinning CD Effect
 
@@ -28,7 +28,7 @@
 ?spin=true
 ```
 
-![Preview](https://tthn.pythonanywhere.com?spin=true)
+![Preview](https://tthn.pythonanywhere.com/?preview=true&spin=true)
 
 #### Include Scan Code
 
@@ -36,7 +36,7 @@
 ?scan=true
 ```
 
-![Preview](https://tthn.pythonanywhere.com?scan=true)
+![Preview](https://tthn.pythonanywhere.com/?preview=true&scan=true)
 
 #### Dark Theme
 
@@ -44,7 +44,7 @@
 ?theme=dark
 ```
 
-![Preview](https://tthn.pythonanywhere.com?theme=dark)
+![Preview](https://tthn.pythonanywhere.com/?preview=true&theme=dark)
 
 #### Custom Equalizer
 
@@ -52,7 +52,7 @@
 ?eq_color=0995e0
 ```
 
-![Preview](https://tthn.pythonanywhere.com?eq_color=0995e0)
+![Preview](https://tthn.pythonanywhere.com/?preview=true&eq_color=0995e0)
 
 #### Rainbow Equalizer
 
@@ -60,7 +60,7 @@
 ?eq_color=rainbow
 ```
 
-![Preview](https://tthn.pythonanywhere.com?eq_color=rainbow)
+![Preview](https://tthn.pythonanywhere.com/?preview=true&eq_color=rainbow)
 
 #### Combination
 
@@ -68,7 +68,7 @@
 ?spin=true&scan=true&eq_color=rainbow&theme=dark
 ```
 
-![Preview](https://tthn.pythonanywhere.com?spin=true&scan=true&eq_color=rainbow&theme=dark)
+![Preview](https://tthn.pythonanywhere.com/?preview=true&spin=true&scan=true&eq_color=rainbow&theme=dark)
 
 ## Setup/Deployment
 
@@ -136,7 +136,6 @@ https://accounts.spotify.com/authorize?client_id={CLIENT_ID}&response_type=code&
 
 - <a href="https://github.com/tthn0/Spotify-Readme/fork">Fork</a> this repository. The new forked repository will be at `https://github.com/{GITHUB_USERNAME}/Spotify-Readme`, where `{GITHUB_USERNAME}` is your GitHub username.
 - Head over to <a href="https://www.pythonanywhere.com/pricing/">PythonAnywhere</a>, and `Create a Beginner Account` if you don't already have one. Take note of your username. We'll call this `{PA_USERNAME}`.
-
   - Complete the PythonAnywhere tour if you'd like to (or skip it).
   - Under `New console:`, click on the `Bash` option.
   - Run the following commands:
@@ -168,7 +167,6 @@ https://accounts.spotify.com/authorize?client_id={CLIENT_ID}&response_type=code&
   - Click on the PythonAnywhere logo on the upper left corner to go back to the main dashboard.
   - Click on `Web` in the navigation bar.
   - Click `Add a new web app`.
-
     - Take note of your web app's domain name.
     - Click `Next »`.
     - Select `Manual configuration`.
@@ -176,7 +174,6 @@ https://accounts.spotify.com/authorize?client_id={CLIENT_ID}&response_type=code&
     - Click `Next »`.
 
   - Scroll down to the `Code` section.
-
     - Change the `Source code` field to `/home/{PA_USERNAME}/Spotify-Readme/Source`.
     - Open the `WSGI configuration file` in a new tab and add the following to the bottom of the file:
 
